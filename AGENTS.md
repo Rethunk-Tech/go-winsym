@@ -4,9 +4,6 @@ Package `winsym` resolves native Windows crashes to function names: it reads a m
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 `retry_windows_test.go`, which drives the sharing-violation retry, runs only in the `windows-latest` job. Every other test, the cache's rename and delete included, runs on both OSes, and the Windows job is where a just-closed or still-open file differs.
 
 ## Shape
