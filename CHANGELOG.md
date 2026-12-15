@@ -6,6 +6,8 @@ Notable changes to `go-winsym`. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-15
+
 ### Changed
 
 - Go module and CI pin updates; no API change.
