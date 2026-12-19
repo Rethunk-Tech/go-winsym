@@ -98,7 +98,7 @@ func TestEventLogReadsRealWevtutilOutput(t *testing.T) {
 func fakeBin(t *testing.T, name, script string) string {
 	t.Helper()
 	p := filepath.Join(t.TempDir(), name)
-	if err := os.WriteFile(p, []byte("#!/bin/sh\n"+script), 0o700); err != nil { //nolint:gosec // G306: the test script must be executable
+	if err := os.WriteFile(p, []byte("#!/bin/sh\n"+script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	return p
