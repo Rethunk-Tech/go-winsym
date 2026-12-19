@@ -17,7 +17,7 @@ func Coredump(ctx context.Context, comm string, since time.Time) (Fault, bool) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, coredumpctlTimeout)
 	defer cancel()
-	out, err := exec.CommandContext(ctx, path, "info", "--no-pager", "--since", since.Local().Format("2006-01-02 15:04:05"), "--", comm).Output() // #nosec G204 -- fixed binary; comm is a game executable name
+	out, err := exec.CommandContext(ctx, path, "info", "--no-pager", "--since", since.Local().Format("2006-01-02 15:04:05"), "--", comm).Output() //nolint:gosec // fixed binary; comm is a game executable name
 	if err != nil {
 		return Fault{}, false
 	}

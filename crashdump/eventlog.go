@@ -71,7 +71,7 @@ func eventLog(ctx context.Context, program string, exes []string, since time.Tim
 	ctx, cancel := context.WithTimeout(ctx, eventLogTimeout)
 	defer cancel()
 	query := eventQuery(exes, since)
-	cmd := exec.CommandContext(ctx, path, "qe", "Application", "/q:"+query, "/rd:true", "/c:20", "/f:xml", "/e:Events") // #nosec G204 -- fixed binary and fixed query; only the time is interpolated
+	cmd := exec.CommandContext(ctx, path, "qe", "Application", "/q:"+query, "/rd:true", "/c:20", "/f:xml", "/e:Events") //nolint:gosec // fixed binary and fixed query; only the time is interpolated
 	hideWindow(cmd)
 	out, err := cmd.StdoutPipe()
 	if err != nil || cmd.Start() != nil {
